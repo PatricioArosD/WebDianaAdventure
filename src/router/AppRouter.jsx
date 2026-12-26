@@ -1,11 +1,12 @@
 // src/router/AppRouter.jsx
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Home from '../pages/Home';
 import Actividades from '../pages/Actividades'; // Nueva página unificada
 import TourDetail from '../pages/TourDetail';
 import Nosotros from '../pages/Nosotros';
 import Contacto from '../pages/Contacto';
 import Terminos from '../pages/Terminos';
+import NotFound from '../pages/NotFound';
 
 
 export const AppRouter = () => {
@@ -19,7 +20,7 @@ export const AppRouter = () => {
       <Route path="/tour/:categoria/:id" element={<TourDetail />} />
       <Route path="/nosotros" element={<Nosotros />} />
       <Route path="/contacto" element={<Contacto key={location.key} />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

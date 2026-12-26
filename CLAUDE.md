@@ -18,7 +18,7 @@ Dominio: `https://www.dianaadventurechile.com`. Deploy en Vercel.
 - `npm run lint` — ESLint. Es el único check del proyecto (no hay tests); córrelo antes de commitear.
 
 ## Estructura
-- `src/router/AppRouter.jsx` — rutas: `/`, `/nuestras-actividades`, `/tour/:categoria/:id`, `/nosotros`, `/contacto`, `/terminos`. El resto redirige a `/`.
+- `src/router/AppRouter.jsx` — rutas: `/`, `/nuestras-actividades`, `/tour/:categoria/:id`, `/nosotros`, `/contacto`, `/terminos`. El resto muestra `NotFound`.
 - `src/pages/` — una página por ruta. `src/components/` — `Header`, `Footer`, `TourCard`.
 - `src/context/LanguageContext.jsx` — idioma `ES`/`EN` (persistido en `localStorage`), expone `{ language, toggleLanguage, t }`.
 - `src/data/translations.js` — todos los textos de UI, por idioma (`translations.ES`, `translations.EN`).
@@ -31,7 +31,7 @@ Dominio: `https://www.dianaadventurechile.com`. Deploy en Vercel.
 - **Categoría `grupales`:** está marcada como "Próximamente" (`TourCard`) y deshabilitada en el formulario de contacto. No la reactives sin que lo pidan.
 - **SEO / prerender:** `scripts/prerender.js` genera por ruta un `index.html` con `<head>` propio (title, OG, canonical, JSON-LD), además de `sitemap.xml`. Lee `tours_es.json` y `translations.ES`.
   Si agregas una ruta en `AppRouter.jsx`, agrégala también al arreglo `pages` de ese script.
-- **Vercel:** `vercel.json` tiene `cleanUrls` y un rewrite SPA a `/`. `public/_redirects` existe por compatibilidad con Netlify.
+- **Vercel:** `vercel.json` tiene `cleanUrls` y no hay rewrite SPA: una ruta sin prerender responde 404 (`404.html`, generado por `prerender.js`). `public/_redirects` existe por compatibilidad con Netlify.
 - `dist/` y `graphify-out/` están en `.gitignore`; no los edites a mano.
 
 ## graphify

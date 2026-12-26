@@ -82,6 +82,10 @@ export const translations = {
       ctaDesc: "¿Listo para unirte a nuestra próxima expedición?",
       ctaBtn: "VER NUESTRAS ACTIVIDADES"
     },
+    notFound: {
+      title: "Este sendero no existe",
+      text: "La página que buscas no está o cambió de dirección. Desde aquí puedes retomar el camino."
+    },
     faq: {
       title: "Preguntas Frecuentes",
       subtitle: "Lo que más nos preguntan antes de salir a la aventura.",
@@ -225,6 +229,10 @@ export const translations = {
       constanzaText: "Data Scientist bringing structure and analytical vision. Beyond data, she has a deep creative side: she enjoys drawing, anime, urban trekking, and having 'tea' in every new corner of the world.",
       ctaDesc: "Ready to join our next expedition?",
       ctaBtn: "VIEW OUR ACTIVITIES"
+    },
+    notFound: {
+      title: "This trail doesn't exist",
+      text: "The page you are looking for is missing or has moved. You can get back on track from here."
     },
     faq: {
       title: "Frequently Asked Questions",

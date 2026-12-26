@@ -76,6 +76,10 @@ for (const page of pages) {
   writeFileSync(file, template.replace(/<title>.*<\/title>/, renderHead(page)));
 }
 
+// Vercel sirve 404.html con estado 404 en toda ruta sin archivo; React pinta NotFound encima
+writeFileSync(new URL('404.html', DIST), template.replace(/<title>.*<\/title>/, `<title>${esc(t.notFound.title)} | Diana Adventure</title>
+    <meta name="robots" content="noindex" />`));
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc></url>`).join('\n')}

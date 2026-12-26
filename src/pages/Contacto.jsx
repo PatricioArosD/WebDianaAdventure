@@ -102,6 +102,8 @@ const Contacto = () => {
                     <h2 className="h3 fw-bold font-heading mb-4 text-center">{t.contact.formTitle}</h2>
                     <input type="hidden" name="_subject" value="¡Nueva solicitud de aventura en Diana Adventure!" />
                     <input type="hidden" name="_captcha" value="false" />
+                    {/* Trampa antispam: una persona no lo ve; si un bot lo rellena, FormSubmit descarta el envío */}
+                    <input type="text" name="_honey" className="d-none" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
                     <div className="mb-3">
                       <label htmlFor="contact-service" className={labelClass}>{t.contact.serviceLabel}</label>
